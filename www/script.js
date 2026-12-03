@@ -15,6 +15,19 @@ $(function () {
   $('[data-toggle="tooltip"]').tooltip();
 });
 
+// Cluster toggle buttons (shinyWidgets::checkboxGroupButtons "clustersToPlot"):
+// Bootstrap 3's button plugin (data-toggle="buttons") keeps a `.focus` class on
+// the clicked button until focus moves elsewhere, so a just-deselected cluster
+// stayed grey until the user clicked outside. Drop focus right after the click
+// so the colour reflects the selection state immediately.
+$(document).on("click", "#clustersToPlot .btn", function () {
+  const btn = this;
+  setTimeout(function () {
+    btn.blur();
+    $(btn).removeClass("focus");
+  }, 0);
+});
+
 // AI assistance disclosure:
 // This script was written/refined with the help of an AI language model (ChatGPT).
 //
