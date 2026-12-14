@@ -176,7 +176,9 @@ function(input, output, session) {
 
   output$filter_action_status <- renderUI({
     msg <- filter_action_msg()
-    if (is.null(msg)) return(NULL)
+    if (is.null(msg)) {
+      return(NULL)
+    }
     tags$span(
       icon("spinner", class = "fa-spin"),
       msg,
@@ -329,8 +331,8 @@ function(input, output, session) {
     observeEvent(
       list(input$apply_filters, input$clustersToPlot, input$colour_by, input$show_all_mutations),
       {
-      # Defer to the next flush so "Loading..." reaches the browser before
-      # the expensive plotMutations() call starts.
+        # Defer to the next flush so "Loading..." reaches the browser before
+        # the expensive plotMutations() call starts.
         session$onFlushed(function() {
           isolate({
             df <- cluster_plotting_df()
@@ -679,7 +681,12 @@ function(input, output, session) {
         as.character()
 
       n_pos <- length(pos_levels)
-      bar_h_cm <- max(4, min(10, 0.2 * n_pos))
+
+      # Fixed physical tile size
+      tile_in <- 0.28
+      width_in <- n_pos * tile_in + 2.5 # + AA axis labels/title + legend
+      height_in <- length(all_AAs_sorted) * tile_in + 1.5 # + position axis
+      bar_h_cm <- 0.6 * length(all_AAs_sorted) * tile_in * 2.54
 
       heat_df <- heat_df |>
         mutate(
@@ -772,7 +779,8 @@ function(input, output, session) {
       list(
         plot = p,
         n_pos = n_pos,
-        height_in = max(5, min(60, 0.5 * n_pos))
+        width_in = width_in,
+        height_in = height_in
       )
     }
 
@@ -781,8 +789,8 @@ function(input, output, session) {
 
       ggiraph::girafe(
         ggobj = hm$plot,
-        width_svg = hm$height_in,
-        height_svg = 12,
+        width_svg = hm$width_in,
+        height_svg = hm$height_in,
         options = list(
           ggiraph::opts_hover(css = "fill-opacity:1; stroke:black; stroke-width:0.6px;"),
           ggiraph::opts_tooltip(css = "
@@ -794,18 +802,16 @@ function(input, output, session) {
         font-size: 11px;
         box-shadow: 0 0 10px rgba(0,0,0,0.5);
       "),
-          ggiraph::opts_zoom(max = 3),
           ggiraph::opts_selection(
             type = "single",
             only_shiny = TRUE,
             css = "stroke:#ff3b30; stroke-width:2px;"
           ),
-          ggiraph::opts_sizing(rescale = TRUE)
+          # Native size (no shrink-to-fit); the UI wrapper scrolls instead
+          ggiraph::opts_sizing(rescale = FALSE),
+          ggiraph::opts_toolbar(hidden = c("selection", "zoom", "misc"))
         )
-      ) |>
-        ggiraph::girafe_options(
-          opts_toolbar(position = "topright", saveaspng = FALSE)
-        )
+      )
     })
 
     # In the UI, my output id is "heatmap_pos_mut" => Shiny will create an input input$heatmap_pos_mut_selected
@@ -876,7 +882,7 @@ function(input, output, session) {
           filename = file,
           plot = hm$plot,
           device = fmt,
-          width = 12,
+          width = hm$width_in,
           height = hm$height_in,
           dpi = 300,
           limitsize = FALSE

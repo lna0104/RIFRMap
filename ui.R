@@ -371,11 +371,11 @@ shinyUI(
                     class = "plot-main",
                     style = "width: 100%; overflow-x: auto; border: 1px solid #eee;",
                     div(
-                      style = "min-width: 1500px; margin-top: 40px",
+                      style = "margin-top: 20px",
                       ggiraph::girafeOutput(
                         "heatmap_pos_mut",
                         width = "100%",
-                        height = "300px"
+                        height = "auto"
                       )
                     )
                   )
