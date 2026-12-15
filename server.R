@@ -1078,7 +1078,7 @@ function(input, output, session) {
       if (!length(pos_levels)) {
         return(300)
       }
-      max(300, length(pos_levels) * 30)
+      max(400, length(pos_levels) * 40)
     })
 
     ### ---- Legend UI ----
@@ -1259,7 +1259,7 @@ function(input, output, session) {
             ),
             data_id = paste(AA_pos_Ecoli, AA_mutation, sep = "|")
           ),
-          color = "grey85",
+          color = "grey80",
           linewidth = 0.2
         ) +
         geom_rect(
@@ -1290,7 +1290,7 @@ function(input, output, session) {
           x = "Amino acid",
           y = "Position (E. coli coordinate)"
         ) +
-        plotting_theme(legend = legend_position)
+        plotting_theme_large_axes(legend = legend_position)
     }
 
     output$mutationHeatmap <- ggiraph::renderGirafe({
@@ -1300,21 +1300,21 @@ function(input, output, session) {
 
           ggiraph::girafe(
             ggobj = p,
-            width_svg = 12,
+            width_svg = 14,
             height_svg = heatmap_height_px() / 96,
             options = list(
-              ggiraph::opts_hover(css = "fill-opacity:1;"),
+              ggiraph::opts_hover(css = "fill-opacity:1; stroke:black; stroke-width:0.6px;"),
               ggiraph::opts_tooltip(css = "
             background-color: #2C3E50;
             color: #ECF0F1;
-            padding: 5px;
-            border-radius: 2px;
+            padding: 6px;
+            border-radius: 3px;
             font-family: Helvetica, sans;
-            font-size: 10px;
+            font-size: 11px;
             box-shadow: 0 0 10px rgba(0,0,0,0.5);
           "),
-              ggiraph::opts_zoom(max = 3),
-              ggiraph::opts_selection(type = "none")
+              ggiraph::opts_selection(type = "none"),
+              ggiraph::opts_toolbar(hidden = c("selection", "zoom", "misc"))
             )
           )
         },
@@ -1340,7 +1340,7 @@ function(input, output, session) {
           class = "hm-plot",
           girafeOutput(
             outputId = "mutationHeatmap",
-            width = "60vw",
+            width = "100%",
             height = paste0(heatmap_height_px(), "px")
           )
         ),
@@ -1364,7 +1364,7 @@ function(input, output, session) {
         filename = file,
         plot = p,
         device = input$sources_hm_format,
-        width = 12,
+        width = 14,
         height = heatmap_height_px() / 96,
         dpi = 300,
         limitsize = FALSE

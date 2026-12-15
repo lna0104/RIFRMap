@@ -966,5 +966,5 @@ source_palette <- c(
   "Yang-RIF" = "#cdecc6",
   PointFinder = "#C8AAAA",
   "Reference Gene Catalog" = "#DEE791",
-  None = "grey85"
+  None = "grey95"
 )
