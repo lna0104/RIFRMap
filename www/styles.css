@@ -271,11 +271,23 @@ body {
 }
 
 .info-icon {
-  color:#0A9F9D; 
-  cursor:pointer; 
-  font-size:12px; 
-  margin-bottom: 2px; 
+  color:#0A9F9D;
+  cursor:pointer;
+  font-size:12px;
+  margin-bottom: 2px;
   margin-left: 0
+}
+
+.homoplasy-label {
+  position: relative;
+  top: -3px;
+}
+
+/* The "?" icon beside a checkbox filter (CRyPTIC's homoplasy row) */
+.icon-checked-box {
+  margin-bottom: 0;
+  position: relative;
+  top: -8px;
 }
 
 .action-button {

@@ -238,6 +238,28 @@ SLIDER_RANGES <- list(
   rifreport_nspecies = slider_bounds(rifreport$n_species, 1)
 )
 
+# Default selected slider values for CRyPTIC
+# All sliders use their full range except CRyPTIC effect size and counts,
+# which follow the 2024 paper's criteria: homoplastic mutations, counts >= 3,
+# effect size >= 1, and BH-corrected p <= 0.05 (Fig. 3).
+SLIDER_DEFAULTS <- modifyList(
+  SLIDER_RANGES, # anything not named below keeps its full range
+  list(
+    cryptic_coef = c(
+      max(1, SLIDER_RANGES$cryptic_coef[1]),
+      SLIDER_RANGES$cryptic_coef[2]
+    ),
+    cryptic_counts = c(
+      max(3, SLIDER_RANGES$cryptic_counts[1]),
+      SLIDER_RANGES$cryptic_counts[2]
+    )
+  )
+)
+
+# Companion default for the CRyPTIC homoplasy checkbox (ui.R) and the Reset
+# handler (server.R). TRUE = show only homoplastic mutations, as the paper did.
+CRYPTIC_HOMOPLASY_DEFAULT <- TRUE
+
 # ----  Cluster plot ----
 
 ## ---- Legend panel ----
@@ -946,12 +968,3 @@ source_palette <- c(
   "Reference Gene Catalog" = "#DEE791",
   None = "grey85"
 )
-
-# Deployment credentials are supplied locally via rsconnect::setAccountInfo()
-# (run interactively, never committed) before calling deployApp() below.
-# ui.R/server.R/global.R + www/ live at the repo root alongside raw_data/
-# and processed_data/ - both read by this file at startup - so the default
-# appDir (".") bundles everything the app needs with no extra appFiles=
-# staging required.
-# library(rsconnect)
-# deployApp(appDir=".", server = "shinyapps.io")

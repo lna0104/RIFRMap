@@ -85,7 +85,7 @@ shinyUI(
                   sliderInput(
                     "cryptic_coef", NULL,
                     min = SLIDER_RANGES$cryptic_coef[1], max = SLIDER_RANGES$cryptic_coef[2],
-                    value = SLIDER_RANGES$cryptic_coef,
+                    value = SLIDER_DEFAULTS$cryptic_coef,
                     step = 0.1,
                     width = "100%"
                   ),
@@ -101,7 +101,7 @@ shinyUI(
                   sliderInput(
                     "cryptic_counts", NULL,
                     min = SLIDER_RANGES$cryptic_counts[1], max = SLIDER_RANGES$cryptic_counts[2],
-                    value = SLIDER_RANGES$cryptic_counts,
+                    value = SLIDER_DEFAULTS$cryptic_counts,
                     step = 1,
                     width = "100%"
                   ),
@@ -120,6 +120,23 @@ shinyUI(
                     choices = c("0.05" = 0.05, "0.01" = 0.01, "0.005" = 0.005, "0.001" = 0.001),
                     selected = 0.05,
                     inline = TRUE
+                  ),
+                  div(
+                    style = "display:flex; align-items:center; gap:6px;",
+                    checkboxInput(
+                        "cryptic_homoplasy",
+                         tags$span(
+                            class = "homoplasy-label",
+                            tags$strong("Homoplastic mutations only")
+                          ),
+                        value = CRYPTIC_HOMOPLASY_DEFAULT,
+                        width = "auto"
+                      ),
+                    tags$i(
+                      class = "fa fa-question-circle info-icon icon-checked-box",
+                      title = "Homoplastic mutations arose independently several times across the phylogeny, evidence of repeated selection rather than a single ancestral event. CRyPTIC classifies a mutation as homoplastic when it evolved on at least two independent occasions.",
+                      `data-toggle` = "tooltip"
+                    )
                   ),
                 ),
                 div(

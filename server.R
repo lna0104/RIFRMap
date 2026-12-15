@@ -92,6 +92,11 @@ function(input, output, session) {
       d <- d |>
         filter(bh_corrected_p <= as.numeric(input$cryptic_bhp))
 
+      # homoplasy
+      if (isTRUE(input$cryptic_homoplasy)) {
+        d <- d |> filter(homoplasy %in% TRUE)
+      }
+
       dfs[["CRyPTIC"]] <- d
     }
 
@@ -161,15 +166,19 @@ function(input, output, session) {
     updateSelectInput(session, "dragdb_species", selected = "All species")
     updateSelectInput(session, "rifreport_species", selected = "All species")
 
-    # Slider bounds come from SLIDER_RANGES (derived from the loaded data in global.R)
-    updateSliderInput(session, "cryptic_coef", value = SLIDER_RANGES$cryptic_coef)
-    updateSliderInput(session, "cryptic_counts", value = SLIDER_RANGES$cryptic_counts)
+    # Starting values come from SLIDER_DEFAULTS (global.R), the same list ui.R
+    # builds the controls from - so Reset restores the app's startup state
+    # rather than widening CRyPTIC's filters past it. Every control except
+    # CRyPTIC's effect size and counts defaults to its full SLIDER_RANGES span.
+    updateSliderInput(session, "cryptic_coef", value = SLIDER_DEFAULTS$cryptic_coef)
+    updateSliderInput(session, "cryptic_counts", value = SLIDER_DEFAULTS$cryptic_counts)
     updateRadioButtons(session, "cryptic_bhp", selected = 0.05)
+    updateCheckboxInput(session, "cryptic_homoplasy", value = CRYPTIC_HOMOPLASY_DEFAULT)
 
-    updateSliderInput(session, "dragdb_provean", value = SLIDER_RANGES$dragdb_provean)
-    updateSliderInput(session, "yang_log2fc", value = SLIDER_RANGES$yang_log2fc)
-    updateSliderInput(session, "rifreport_nstudies", value = SLIDER_RANGES$rifreport_nstudies)
-    updateSliderInput(session, "rifreport_nspecies", value = SLIDER_RANGES$rifreport_nspecies)
+    updateSliderInput(session, "dragdb_provean", value = SLIDER_DEFAULTS$dragdb_provean)
+    updateSliderInput(session, "yang_log2fc", value = SLIDER_DEFAULTS$yang_log2fc)
+    updateSliderInput(session, "rifreport_nstudies", value = SLIDER_DEFAULTS$rifreport_nstudies)
+    updateSliderInput(session, "rifreport_nspecies", value = SLIDER_DEFAULTS$rifreport_nspecies)
 
     filter_action_msg(NULL)
   })
